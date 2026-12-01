@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import examshell as app
+from m2 import answers
 from m2.cases import FUNCTION, PROGRAM
 from m2.grader import QUESTIONS, grade, initialize
 
@@ -43,11 +44,84 @@ class ExamTests(unittest.TestCase):
             for q in QUESTIONS:
                 d=Path(tmp)/q
                 p=initialize(q,d)
-                for long in (False,True):
-                    with self.subTest(q=q,long=long):
-                        shutil.copyfile(app.solution(q,long),p)
+                new=QUESTIONS[q]/answers.NEW
+                for ref in (app.solution(q),app.solution(q,True),*([new] if new.is_file() else [])):
+                    with self.subTest(q=q,ref=ref.name):
+                        shutil.copyfile(ref,p)
                         ok, msg=grade(q,d)
                         self.assertTrue(ok,msg)
+
+    def test_addanswer_and_answer_new(self):
+        q = 'ft_strlen' if 'ft_strlen' in QUESTIONS else 'ft_atoi'
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home/'config.json').write_text('{"language":"tr","onboarded":true}')
+            state = lambda: json.loads((home/'progress.json').read_text())
+            def run(commands):
+                out = io.StringIO()
+                with redirect_stdout(out), patch('builtins.input', side_effect=commands), \
+                     patch('m2.answers.contribute', return_value='PUSHED') as send:
+                    app.shell(home)
+                return out.getvalue(), send
+            run([f'/practice {q}', '/quit'])
+            s = state()['session']
+            p = home/'work'/s['id']/'1'/q/app.filename(q)
+            out, send = run(['/answer new', '/addanswer', '/quit'])
+            self.assertIn('/addanswer', out)
+            self.assertIn('Teslim dosyası boş', out)
+            p.write_text('int nope;')
+            out, send = run(['/addanswer', '/quit'])
+            self.assertIn('kaydedilmedi', out)
+            send.assert_not_called()
+            self.assertFalse(answers.local_path(home, q).exists())
+            source = app.solution(q, True).read_text() + '\n/* mine */\n'
+            p.write_text(source)
+            out, send = run(['/addanswer', '/answer new', '/diff new', '/quit'])
+            send.assert_called_once_with(q, source)
+            self.assertIn('PUSHED', out)
+            self.assertIn('/* mine */', out)
+            self.assertIn('Kodlar aynı.', out)
+            self.assertEqual(state()['session']['question'], q, '/addanswer must not submit')
+            self.assertEqual(state()['solved'], [])
+            self.assertIn('Kullanım', run(['/answer bogus', '/quit'])[0])
+
+    def test_contribute_pushes_or_opens_pr(self):
+        q = 'ft_atoi'
+        relative = str((QUESTIONS[q]/answers.NEW).relative_to(answers.ROOT))
+        git = lambda *a: subprocess.run(['git', *a], check=True, capture_output=True, text=True).stdout
+        with tempfile.TemporaryDirectory() as tmp:
+            origin, root = Path(tmp)/'origin.git', Path(tmp)/'install'
+            git('init', '--quiet', '--bare', '-b', 'main', str(origin))
+            git('clone', '--quiet', str(origin), str(root))
+            for k, v in (('user.name', 'T'), ('user.email', 't@example.com')):
+                git('-C', str(root), 'config', k, v)
+            (root/'README.md').write_text('x')
+            git('-C', str(root), 'add', '.'); git('-C', str(root), 'commit', '-qm', 'init')
+            git('-C', str(root), 'push', '-q', 'origin', 'HEAD:main')
+            msg = answers.contribute(q, 'int a;\n', root=root, gh='')
+            self.assertIn('main', msg)
+            self.assertEqual(git('-C', str(origin), 'show', f'main:{relative}'), 'int a;\n')
+            self.assertEqual(git('-C', str(root), 'status', '--porcelain'), '', 'install tree must stay clean')
+            self.assertIn('zaten', answers.contribute(q, 'int a;\n', root=root, gh=''))
+            # Without push access a fork branch is pushed and a PR is opened.
+            git('-C', str(root), 'remote', 'set-url', 'origin', str(origin))
+            calls, real = [], answers.run
+            def fake(cmd, cwd=None, timeout=60):
+                calls.append(cmd)
+                if cmd[0] == 'gh':
+                    return {'user': 'octo', 'pr': 'https://github.com/o/r/pull/1'}.get(cmd[1] if cmd[1] != 'api' else 'user', '')
+                if 'push' in cmd and 'origin' not in cmd:
+                    return ''
+                if cmd[-2:] == ['get-url', 'origin']:
+                    return 'git@github.com:o/r.git'
+                return real(cmd, cwd, timeout)
+            with patch('m2.answers.run', side_effect=fake), patch('m2.answers.can_push', return_value=False):
+                msg = answers.contribute(q, 'int b;\n', root=root, gh='gh')
+            self.assertIn('pull/1', msg)
+            self.assertIn(['gh', 'repo', 'fork', 'o/r', '--clone=false'], calls)
+            self.assertTrue(any('https://github.com/octo/r.git' in c for c in calls))
+            self.assertFalse(any(c[-2:] == ['origin', 'HEAD:refs/heads/main'] for c in calls if 'push' in c))
+            self.assertEqual(git('-C', str(origin), 'show', f'main:{relative}'), 'int a;\n')
 
     def test_exam_retry_resume_and_finish(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -40,7 +40,7 @@ class LanguageTests(unittest.TestCase):
                 self.subjects = []
             def command(self, prompt):
                 return next(self.commands)
-            def open(self, root, submission, subject, short, long):
+            def open(self, root, submission, subject, short, long, new=None):
                 self.subjects.append((submission, subject, i18n.language()))
                 return True
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):

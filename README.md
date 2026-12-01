@@ -55,6 +55,7 @@ Use `examshell --terminal` for terminal-only practice.
 - Practice can also target specific questions: choose option 2 after `/practice` to pick from a numbered list (✓ marks solved ones), or pass them directly, e.g. `/practice ft_itoa` or `/practice 5,12`. Selected questions are served in the given order.
 - With repeats disabled, questions passed in any previous exam or practice session are excluded. Empty levels are skipped and practice ends when the pool is exhausted.
 - Where another eligible question exists, selection avoids the last question shown at that level.
+- `/addanswer` saves your current submission as the question's **new** solution without submitting it. It must pass the tests on its own (headers included, single file). A local copy goes to `~/.m2-examshell/answers/`, so `/answer new` and `/diff new` work the next time the question appears. The file is also committed as `bank/levelN/<question>/new.c` on top of `origin/main` in a temporary worktree (your install stays clean for `/update`): it is pushed to `main` if you have write access, otherwise the GitHub CLI (`gh`) forks the repository and opens a pull request. A later `/addanswer` for the same question replaces the previous new solution.
 - `/quit` saves and exits for later resumption. `exit` ends the session and exits. `/end` ends the session while keeping the shell open. Files and solved-question history are retained.
 
 | Command | Action |
@@ -62,8 +63,9 @@ Use `examshell --terminal` for terminal-only practice.
 | `/exam`, `/practice [question...]` | Start a session |
 | `/subject`, `/path` | Show the subject or submission path |
 | `/grade`, `grademe` | Compile and test saved code |
-| `/answer [long]` | View the short or alternative solution |
-| `/diff [long]` | Compare your code with a solution |
+| `/answer [long\|new]` | View the short, alternative or new solution |
+| `/diff [long\|new]` | Compare your code with a solution |
+| `/addanswer` | Save your current code as the question's new solution and send it to GitHub |
 | `/progress` | Show solved counts per level |
 | `/lang [en\|tr]` | Change language |
 | `/update` | Check and install updates |

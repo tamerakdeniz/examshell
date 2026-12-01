@@ -20,7 +20,7 @@ class Editor:
         self.view = {}
         self.process = None
 
-    def open(self, root, submission, subject, short, long):
+    def open(self, root, submission, subject, short, long, new=None):
         cli = shutil.which('code')
         if not cli:
             mac = Path('/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code')
@@ -32,7 +32,8 @@ class Editor:
         self.root = root
         self.ticket = str(submission.relative_to(root))
         self.view = dict(language=language(), attempt=uuid.uuid4().hex, ticket=self.ticket, subject=subject.read_text(),
-                         short=short.read_text(), long=long.read_text())
+                         short=short.read_text(), long=long.read_text(),
+                         new=new.read_text() if new else None)
         self.display('subject')
         def acknowledged(seconds):
             deadline = time.monotonic() + seconds
@@ -61,9 +62,9 @@ class Editor:
         self.close()
         return False
 
-    def display(self, action, long=False):
+    def display(self, action, variant='short'):
         self.revision = uuid.uuid4().hex
-        self.save(self.root/'.m2-view.json', dict(self.view, action=action, alternative=long,
+        self.save(self.root/'.m2-view.json', dict(self.view, action=action, alternative=variant,
                                                   revision=self.revision))
 
     def close(self):

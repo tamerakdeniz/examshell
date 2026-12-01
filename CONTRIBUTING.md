@@ -20,6 +20,7 @@ Omit `--terminal` to test the editor workflow. You can skip the API key prompt w
 |---|---|
 | `examshell.py` | Milestone selection, sessions, practice and commands |
 | `m2/grader.py` | C compilation, execution and result comparison |
+| `m2/answers.py` | `/addanswer`: validation, local copy, push or pull request |
 | `m2/cases.py` | Program test cases and function drivers |
 | `m2/editor.py` | File-based communication between Python and VS Code |
 | `m2/ai.py` | Gemini client |

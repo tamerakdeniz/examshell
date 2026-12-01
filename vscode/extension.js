@@ -12,6 +12,10 @@ exports.activate = async function (context) {
     const tr = (english, turkish) => current?.language === 'tr' ? turkish : english;
     const shortLabel = () => tr('Short solution', 'Kısa çözüm');
     const longLabel = () => tr('Long solution', 'Uzun çözüm');
+    const newLabel = () => tr('New solution', 'Yeni çözüm');
+    // alternative: 'short' | 'long' | 'new' (older views used a boolean for long).
+    const variantOf = alternative => alternative === true ? 'long' : (alternative || 'short');
+    const labelOf = variant => ({long: longLabel, new: newLabel}[variant] || shortLabel)();
     const file = name => path.join(root, name);
     const read = async name => JSON.parse(await fs.readFile(file(name), 'utf8'));
     const show = (uri, column) => vscode.window.showTextDocument(uri, {viewColumn: column, preview: false});
@@ -27,11 +31,11 @@ exports.activate = async function (context) {
     async function display(action, alternative) {
         if (!current || current.action === 'closed') return;
         const submission = vscode.Uri.file(file(current.ticket));
-        const answer = () => reference((alternative ? longLabel() : shortLabel()) + '.c',
-                                       alternative ? current.long : current.short);
+        const variant = variantOf(alternative);
+        const answer = () => reference(labelOf(variant) + '.c', current[variant] || '');
         if (action === 'diff') {
             await vscode.commands.executeCommand('vscode.diff', submission, answer(),
-                tr('Submission ↔ ', 'Teslim ↔ ') + (alternative ? longLabel() : shortLabel()), {viewColumn: vscode.ViewColumn.One});
+                tr('Submission ↔ ', 'Teslim ↔ ') + labelOf(variant), {viewColumn: vscode.ViewColumn.One});
         } else if (action === 'answer') {
             await show(answer(), vscode.ViewColumn.One);
         } else {
@@ -78,8 +82,9 @@ exports.activate = async function (context) {
                 } else if (action === 'subject') {
                     await display(action);
                 } else {
-                    const choice = await vscode.window.showQuickPick([shortLabel(), longLabel()]);
-                    if (choice) await display(action, choice === longLabel());
+                    const variants = ['short', 'long', ...(current.new ? ['new'] : [])];
+                    const choice = await vscode.window.showQuickPick(variants.map(labelOf));
+                    if (choice) await display(action, variants.find(v => labelOf(v) === choice));
                 }
             } catch (e) { vscode.window.showErrorMessage(String(e.message)); }
         }));

@@ -15,6 +15,7 @@ from m2.editor import Editor
 from m2.updater import announce, update, Updated
 from m2.ai import MODELS, ask
 from m2.grader import QUESTIONS, grade, initialize, filename
+from m2 import answers
 
 LEVELS = {i: [q for q,p in QUESTIONS.items() if p.parent.name == f'level{i}'] for i in range(1,5)}
 HELP = """
@@ -22,7 +23,8 @@ HELP = """
   /practice [soru...]           Level/soru seç; örn. /practice ft_itoa veya /practice 5,12
   /subject  /path               Soruyu veya teslim yolunu göster
   /grade                        Kodu derle ve test et (grademe de geçerli)
-  /answer [long]  /diff [long]   Kısa/uzun çözümü göster veya kodunla karşılaştır
+  /answer [long|new]  /diff [long|new]  Kısa/uzun/yeni çözümü göster veya karşılaştır
+  /addanswer                    Kodunu yeni çözüm olarak kaydet ve GitHub'a gönder
   /lang [en|tr]                 Arayüz ve subject dilini değiştir
   /help                         Komutları göster
   /update                       Yeni sürümü indir ve kur
@@ -195,8 +197,9 @@ def shell(home, editor=None):
     def show(s):
         q=s['question']
         path=initialize(q,directory(s))
+        new=answers.new_solution(home,q)
         if editor and editor.open(home/'work', path, subject_path(QUESTIONS[q]),
-                                  solution(q), solution(q, True)):
+                                  solution(q), solution(q, True), new):
             print(t("[{0} · {1}] VS Code'a gönderildi. Teslim: {2}" ,QUESTIONS[q].parent.name, q, path))
             return
         print(t('\n[{0} · {1}]\n{2}\nTeslim: {3}\nKaydettikten sonra /grade yaz.' ,QUESTIONS[q].parent.name, q, (subject_path(QUESTIONS[q])).read_text(), path))
@@ -274,15 +277,34 @@ def shell(home, editor=None):
                 else:
                     s['last']=message;save(statepath,state);print(t('Aynı sorudasın. Düzenleyip yeniden /grade yaz.'))
             elif cmd in ('answer','diff'):
+                variant=arg.strip().lower()
+                if variant not in ('','long','new'):
+                    print(t('Kullanım: /{0} [long|new]',cmd));continue
+                ref=answers.new_solution(home,q) if variant=='new' else solution(q,variant=='long')
+                if ref is None:
+                    print(t('Bu soru için yeni çözüm yok. Eklemek için /addanswer yaz.'));continue
                 if editor and editor.root:
-                    editor.display(cmd, arg.strip()=='long')
+                    editor.display(cmd, variant or 'short')
                     continue
-                ref=solution(q,arg.strip()=='long')
                 if cmd=='answer': print(ref.read_text())
                 else:
                     own=p.read_text(errors='replace') if p.exists() else ''
                     print('\n'.join(difflib.unified_diff(own.splitlines(),ref.read_text().splitlines(),
                               fromfile=t('teslim/')+p.name,tofile=t('çözüm/')+ref.name,lineterm='')) or t('Kodlar aynı.'))
+            elif cmd=='addanswer':
+                source=p.read_text(errors='replace') if p.exists() else ''
+                if not source.strip():
+                    print(t('Teslim dosyası boş: {0}',p));continue
+                ok,message=answers.validate(q,source)
+                if not ok:
+                    print(message);print(t('Çözüm testleri geçmedi, kaydedilmedi.'));continue
+                answers.save(home,q,source)
+                if editor and editor.root: editor.view['new']=source
+                print(t('Kaydedildi. Bu soru tekrar geldiğinde /answer new ile görebilirsin.'))
+                print(t("GitHub'a gönderiliyor..."))
+                try: print(answers.contribute(q,source))
+                except answers.ContributionError as error:
+                    print(t('GitHub gönderimi başarısız: {0}',error))
             elif cmd=='ai':
                 key=cfg.get('key') or os.environ.get('GEMINI_API_KEY')
                 if not key: print(t('Önce /api-key ile anahtar ekle.'));continue
