@@ -107,6 +107,32 @@ class ExamTests(unittest.TestCase):
         s.update(mode='random',levels=[4])
         self.assertIn(app.choose(s,solved),app.LEVELS[4])
 
+    def test_practice_select_questions(self):
+        first = app.LEVELS[1][0]
+        self.assertEqual(app.parse_questions(f'ft_itoa, 1 FT_ITOA'), ['ft_itoa', first])
+        self.assertIsNone(app.parse_questions('nope'))
+        self.assertIsNone(app.parse_questions('999'))
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home/'config.json').write_text('{"language":"tr","onboarded":true}')
+            def run(commands):
+                out = io.StringIO()
+                with redirect_stdout(out), patch('builtins.input', side_effect=commands):
+                    app.shell(home)
+                return out.getvalue()
+            state = lambda: json.loads((home/'progress.json').read_text())
+            run(['/practice', '2', 'ft_split', '/quit'])
+            self.assertEqual(state()['session']['question'], 'ft_split')
+            run(['/end', '/practice ft_itoa,1', '/quit'])
+            for q in ('ft_itoa', first):
+                s = state()['session']
+                self.assertEqual(s['question'], q)
+                shutil.copyfile(app.solution(q), home/'work'/s['id']/str(s['passed']+1)/q/app.filename(q))
+                out = run(['/grade', '/quit'])
+            self.assertIn('Seçilen sorular tamamlandı.', out)
+            self.assertIsNone(state()['session'])
+            self.assertIn('Geçersiz soru', run(['/practice bogus', '/quit']))
+
     def test_ai(self):
         from m2.ai import MODELS, ask
         for model in MODELS:

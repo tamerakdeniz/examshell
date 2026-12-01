@@ -52,13 +52,14 @@ Use `examshell --terminal` for terminal-only practice.
 
 - **Exam** progresses through levels 1–4 with one random question per level. Failed submissions stay on the same question. Previously completed questions can appear.
 - **Practice** supports one or more levels, ordered rotation or random selection, and including or excluding completed questions.
+- Practice can also target specific questions: choose option 2 after `/practice` to pick from a numbered list (✓ marks solved ones), or pass them directly, e.g. `/practice ft_itoa` or `/practice 5,12`. Selected questions are served in the given order.
 - With repeats disabled, questions passed in any previous exam or practice session are excluded. Empty levels are skipped and practice ends when the pool is exhausted.
 - Where another eligible question exists, selection avoids the last question shown at that level.
 - `/quit` saves and exits for later resumption. `exit` ends the session and exits. `/end` ends the session while keeping the shell open. Files and solved-question history are retained.
 
 | Command | Action |
 |---|---|
-| `/exam`, `/practice` | Start a session |
+| `/exam`, `/practice [question...]` | Start a session |
 | `/subject`, `/path` | Show the subject or submission path |
 | `/grade`, `grademe` | Compile and test saved code |
 | `/answer [long]` | View the short or alternative solution |

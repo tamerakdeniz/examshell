@@ -19,7 +19,7 @@ from m2.grader import QUESTIONS, grade, initialize, filename
 LEVELS = {i: [q for q,p in QUESTIONS.items() if p.parent.name == f'level{i}'] for i in range(1,5)}
 HELP = """
   /exam                         Sınav: her levelden bir rastgele soru
-  /practice                     Level, sıra ve tekrar seçeneklerini belirle
+  /practice [soru...]           Level/soru seç; örn. /practice ft_itoa veya /practice 5,12
   /subject  /path               Soruyu veya teslim yolunu göster
   /grade                        Kodu derle ve test et (grademe de geçerli)
   /answer [long]  /diff [long]   Kısa/uzun çözümü göster veya kodunla karşılaştır
@@ -53,6 +53,9 @@ def choose(session, solved, previous=None):
 
     levels = session['levels']
     idx = session['index']
+    if session['mode']=='select':
+        questions = session['questions']
+        return questions[idx] if idx<len(questions) else None
     if session['mode']=='exam':
         return pick(levels[idx], LEVELS[levels[idx]]) if idx<len(levels) else None
     pools = {l:[q for q in LEVELS[l] if session['repeat'] or q not in solved] for l in levels}
@@ -99,7 +102,51 @@ def load_language(home):
     return config
 
 
-def practice():
+def parse_questions(raw):
+    """Map numbers (as listed by list_questions) or names to question names."""
+    names = [q for l in LEVELS for q in LEVELS[l]]
+    picked = []
+    for x in raw.replace(',',' ').split():
+        if x.isdigit() and 1 <= int(x) <= len(names):
+            picked.append(names[int(x)-1])
+        elif x.lower() in QUESTIONS:
+            picked.append(x.lower())
+        else:
+            return None
+    return list(dict.fromkeys(picked)) or None
+
+
+def list_questions(solved=()):
+    n = 0
+    for l, qs in LEVELS.items():
+        print(f'Level {l}:')
+        cells = []
+        for q in qs:
+            n += 1
+            cells.append(f"{n:>2}. {q}{' ✓' if q in solved else ''}".ljust(26))
+        for i in range(0, len(cells), 3):
+            print('  ' + ''.join(cells[i:i+3]).rstrip())
+
+
+def select_questions(solved=(), raw=None):
+    if raw is None:
+        list_questions(solved)
+        raw = input(t('Soru numaraları veya adları (örn. 5 veya ft_itoa,12): ')).strip()
+    questions = parse_questions(raw)
+    if not questions:
+        print(t('Geçersiz soru. Listedeki numaraları veya soru adlarını gir.'))
+        return None
+    return dict(mode='select',levels=[],questions=questions,repeat=True)
+
+
+def practice(solved=(), arg=''):
+    if arg.strip():
+        return select_questions(solved, arg.strip())
+    choice = input(t('1: level seç · 2: soru seç [1]: ')).strip()
+    if choice not in ('','1','2'):
+        print(t('Geçersiz seçim.')); return None
+    if choice == '2':
+        return select_questions(solved)
     raw = input(t('Leveller (örn. 2 veya 1,3,4): ')).strip()
     try:
         levels = list(dict.fromkeys(int(x) for x in raw.replace(',',' ').split()))
@@ -160,7 +207,9 @@ def shell(home, editor=None):
         if s['question']:
             remember(s['question'])
         if s['question'] is None:
-            print(t('Sınav tamamlandı!') if s['mode']=='exam' else t('Seçili levellerde çözülmemiş soru kalmadı.'))
+            print(t('Sınav tamamlandı!') if s['mode']=='exam' else
+                  t('Seçilen sorular tamamlandı.') if s['mode']=='select' else
+                  t('Seçili levellerde çözülmemiş soru kalmadı.'))
             state['session']=None
             if editor: editor.close()
         save(statepath,state)
@@ -202,7 +251,7 @@ def shell(home, editor=None):
             else: print(t('Geçersiz seçim.'))
         elif cmd in ('exam','practice'):
             if s: print(t('Açık oturum var. Yeni oturum için önce /end yaz.'));continue
-            setup=dict(mode='exam',levels=[1,2,3,4],repeat=True) if cmd=='exam' else practice()
+            setup=dict(mode='exam',levels=[1,2,3,4],repeat=True) if cmd=='exam' else practice(state['solved'],arg)
             if setup:
                 s=dict(setup,id=uuid.uuid4().hex,index=0,passed=0)
                 state['session']=s;advance(s)
