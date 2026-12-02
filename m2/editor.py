@@ -87,8 +87,9 @@ class Editor:
                 data = json.loads(request.read_text())
                 request.unlink()
                 if data.get('ticket') == self.ticket and data.get('attempt') == self.view['attempt']:
-                    print('Grade')
-                    return '/grade'
+                    action = data.get('action', 'grade')
+                    print('Check' if action == 'check' else 'Grade')
+                    return '/check' if action == 'check' else '/grade'
             if select.select([sys.stdin], [], [], 0.2)[0]:
                 return input()
 

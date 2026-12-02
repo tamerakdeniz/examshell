@@ -5,6 +5,7 @@
   "contributes": {"commands": [
     {"command":"m2.subject","title":"M2: Subject and Submission"},
     {"command":"m2.grade","title":"M2: Save and Grade"},
+    {"command":"m2.check","title":"M2: Save and Check"},
     {"command":"m2.answer","title":"M2: View Solution"},
     {"command":"m2.diff","title":"M2: Compare Code"}
   ]}

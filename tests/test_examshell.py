@@ -207,6 +207,35 @@ class ExamTests(unittest.TestCase):
             self.assertIsNone(state()['session'])
             self.assertIn('Geçersiz soru', run(['/practice bogus', '/quit']))
 
+    def test_check_tests_without_advancing(self):
+        q = 'ft_atoi'
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home/'config.json').write_text('{"language":"tr","onboarded":true}')
+            state = lambda: json.loads((home/'progress.json').read_text())
+            def run(commands):
+                out = io.StringIO()
+                with redirect_stdout(out), patch('builtins.input', side_effect=commands):
+                    app.shell(home)
+                return out.getvalue()
+            run([f'/practice {q}', '/quit'])
+            s = state()['session']
+            p = home/'work'/s['id']/'1'/q/app.filename(q)
+            p.write_text('int ft_atoi(const char *str) { (void)str; return 0; }\n')
+            out = run(['check', '/quit'])
+            self.assertIn('Beklenen:', out)
+            self.assertEqual(state()['session']['question'], q)
+            self.assertEqual(state()['solved'], [])
+            self.assertIn('Beklenen:', state()['session']['last'])
+            shutil.copyfile(app.solution(q), p)
+            out = run(['/check', '/quit'])
+            self.assertIn('test geçti.', out)
+            self.assertIn('teslim etmek için /grade', out)
+            self.assertEqual(state()['session']['question'], q)
+            self.assertEqual(state()['session']['passed'], 0)
+            self.assertEqual(state()['solved'], [])
+            self.assertIn('test geçti.', state()['session']['last'])
+
     def test_ai(self):
         from m2.ai import MODELS, ask
         for model in MODELS:

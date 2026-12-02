@@ -22,6 +22,7 @@ HELP = """
   /exam                         Sınav: her levelden bir rastgele soru
   /practice [soru...]           Level/soru seç; örn. /practice ft_itoa veya /practice 5,12
   /subject  /path               Soruyu veya teslim yolunu göster
+  /check                        Kodu test et, sonraki soruya geçme (analiz için)
   /grade                        Kodu derle ve test et (grademe de geçerli)
   /answer [long|new]  /diff [long|new]  Kısa/uzun/yeni çözümü göster veya karşılaştır
   /addanswer                    Kodunu yeni çözüm olarak kaydet ve GitHub'a gönder
@@ -266,6 +267,15 @@ def shell(home, editor=None):
             q=s['question'];d=directory(s);p=d/filename(q)
             if cmd=='subject': show(s)
             elif cmd=='path': print(p)
+            elif cmd=='check':
+                ok, message=grade(q,d);print(message)
+                s['last']=message;save(statepath,state)
+                if editor and editor.root:
+                    editor.report(ok, message)
+                if ok:
+                    print(t('Testler geçti. Aynı sorudasın; teslim etmek için /grade yaz.'))
+                else:
+                    print(t('Aynı sorudasın. Düzenleyip yeniden /check veya /grade yaz.'))
             elif cmd in ('grade','grademe'):
                 ok, message=grade(q,d);print(message)
                 if editor and editor.root:

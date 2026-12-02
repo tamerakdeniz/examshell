@@ -62,6 +62,7 @@ Use `examshell --terminal` for terminal-only practice.
 |---|---|
 | `/exam`, `/practice [question...]` | Start a session |
 | `/subject`, `/path` | Show the subject or submission path |
+| `/check` | Compile and test saved code without advancing |
 | `/grade`, `grademe` | Compile and test saved code |
 | `/answer [long\|new]` | View the short, alternative or new solution |
 | `/diff [long\|new]` | Compare your code with a solution |

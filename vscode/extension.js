@@ -48,7 +48,7 @@ exports.activate = async function (context) {
         }
     }
 
-    for (const [action, label] of [['grade','$(play) Grade'], ['answer','View solution'], ['diff','Compare'], ['subject','Subject']]) {
+    for (const [action, label] of [['grade','$(play) Grade'], ['check','$(beaker) Check'], ['answer','View solution'], ['diff','Compare'], ['subject','Subject']]) {
         const command = 'm2.' + action;
         const item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 110 - items.length);
         item.text = label;
@@ -57,13 +57,14 @@ exports.activate = async function (context) {
         context.subscriptions.push(item, vscode.commands.registerCommand(command, async () => {
             try {
                 if (!current || current.action === 'closed') return;
-                if (action === 'grade') {
+                if (action === 'grade' || action === 'check') {
                     if (pending) return;
                     const {ticket, attempt} = current;
                     const shown = vscode.window.activeTextEditor?.document.uri;
                     if (shown?.scheme === 'file' && path.dirname(shown.fsPath) !== path.dirname(file(ticket))) {
                         await display('subject');
-                        vscode.window.showInformationMessage(tr('Current submission opened. Review it, then click Grade.', 'Güncel teslim açıldı. Kontrol ettikten sonra Grade düğmesine bas.'));
+                        const button = action === 'check' ? 'Check' : 'Grade';
+                        vscode.window.showInformationMessage(tr(`Current submission opened. Review it, then click ${button}.`, `Güncel teslim açıldı. Kontrol ettikten sonra ${button} düğmesine bas.`));
                         return;
                     }
                     pending = true;
@@ -75,9 +76,9 @@ exports.activate = async function (context) {
                             }
                         }
                         const tmp = file('.m2-grade.tmp');
-                        await fs.writeFile(tmp, JSON.stringify({ticket, attempt}));
+                        await fs.writeFile(tmp, JSON.stringify({ticket, attempt, action}));
                         await fs.rename(tmp, file('.m2-grade.json'));
-                        item.text = '$(sync~spin) Grade';
+                        item.text = action === 'check' ? '$(sync~spin) Check' : '$(sync~spin) Grade';
                     } catch (e) { pending = false; throw e; }
                 } else if (action === 'subject') {
                     await display(action);
@@ -97,6 +98,7 @@ exports.activate = async function (context) {
                 resultRevision = result.revision;
                 pending = false;
                 items[0].text = '$(play) Grade';
+                items[1].text = '$(beaker) Check';
                 output.appendLine(result.ticket + '\n' + result.message);
                 if (result.ok) vscode.window.showInformationMessage(result.message);
                 else output.show(true);
@@ -107,6 +109,7 @@ exports.activate = async function (context) {
         if (next.attempt !== current?.attempt || next.action === 'closed') {
             pending = false;
             items[0].text = '$(play) Grade';
+            items[1].text = '$(beaker) Check';
             const stale = vscode.window.tabGroups.all.flatMap(group => group.tabs).filter(tab => {
                 if (tab.isDirty) return false;
                 const uri = tab.input?.uri || tab.input?.original;
@@ -119,9 +122,9 @@ exports.activate = async function (context) {
             if (stale.length) await vscode.window.tabGroups.close(stale, true);
         }
         current = next;
-        items[1].text = tr('View solution', 'Cevabı gör');
-        items[2].text = tr('Compare', 'Karşılaştır');
-        items[3].text = tr('Subject', 'Konu');
+        items[2].text = tr('View solution', 'Cevabı gör');
+        items[3].text = tr('Compare', 'Karşılaştır');
+        items[4].text = tr('Subject', 'Konu');
         if (current.action === 'closed') {
             items.forEach(item => item.hide());
         } else {
