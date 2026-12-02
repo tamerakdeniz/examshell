@@ -11,5 +11,5 @@ unsigned int    lcm(unsigned int a, unsigned int b)
         x = y;
         y = rem;
     }
-    return(a / x * b);
+    return(a * b / x);
 }
