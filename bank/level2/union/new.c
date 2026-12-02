@@ -12,7 +12,7 @@ int main(int ac, char **av)
             j = 0;
             while(av[i][j])
             {
-                if (!seen[(unsigned char)av[i][j]])
+                if (seen[(unsigned char)av[i][j]] == 0)
                 {
                     write(1, &av[i][j], 1);
                     seen[(unsigned char)av[i][j]] = 1;
