@@ -14,9 +14,7 @@ char *ft_itoa(int nbr)
     }
     while (copy /= 10)
         len++;
-    str = malloc(len + 1);
-    if (!str)
-        return (NULL);
+    str = malloc(9999);
     str[len] = '\0';
     while (len--)
     {
