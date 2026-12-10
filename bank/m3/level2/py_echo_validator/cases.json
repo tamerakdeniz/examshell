@@ -1,0 +1,46 @@
+[
+  {
+    "input": "echo_validator(\"racecar\")",
+    "output": "True"
+  },
+  {
+    "input": "echo_validator(\"A man a plan a canal Panama\")",
+    "output": "True"
+  },
+  {
+    "input": "echo_validator(\"race a car\")",
+    "output": "False"
+  },
+  {
+    "input": "echo_validator(\"Was it a car or a cat I saw\")",
+    "output": "True"
+  },
+  {
+    "input": "echo_validator(\"hello\")",
+    "output": "False"
+  },
+  {
+    "input": "echo_validator(\"Madam Im Adam\")",
+    "output": "True"
+  },
+  {
+    "input": "echo_validator(\"madam\")",
+    "output": "True"
+  },
+  {
+    "input": "echo_validator(\"Able was I ere I saw Elba\")",
+    "output": "True"
+  },
+  {
+    "input": "echo_validator(\"\")",
+    "output": "False"
+  },
+  {
+    "input": "echo_validator(\"123! \")",
+    "output": "False"
+  },
+  {
+    "input": "echo_validator(\"A!b?a\")",
+    "output": "True"
+  }
+]

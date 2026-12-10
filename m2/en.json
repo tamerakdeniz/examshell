@@ -86,5 +86,9 @@
   "Çözüm GitHub reposuna gönderildi (main).": "Solution pushed to the GitHub repository (main).",
   "Çözüm testleri geçmedi, kaydedilmedi.": "The solution did not pass the tests and was not saved.",
   "Testler geçti. Aynı sorudasın; teslim etmek için /grade yaz.": "Tests passed. You are still on the same question; run /grade to submit.",
-  "Aynı sorudasın. Düzenleyip yeniden /check veya /grade yaz.": "You are still on the same question. Edit your code and run /check or /grade again."
+  "Aynı sorudasın. Düzenleyip yeniden /check veya /grade yaz.": "You are still on the same question. Edit your code and run /check or /grade again.",
+  "42-Examshell / M{0} · {1} level · {2} soru\n/exam: sınav   /practice: pratik   /help: komutlar": "42-Examshell / M{0} · {1} levels · {2} questions\n/exam: exam   /practice: practice   /help: commands",
+  "42-Examshell · Milestone seçimi\n1) M2 — Milestone 2\n2) M3 — Milestone 3": "42-Examshell · Milestone selection\n1) M2 — Milestone 2\n2) M3 — Milestone 3",
+  "M2 için 1, M3 için 2 yaz.": "Enter 1 for M2 or 2 for M3.",
+  "1 ile {0} arasında level gir.": "Enter levels between 1 and {0}."
 }

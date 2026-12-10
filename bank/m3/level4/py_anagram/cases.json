@@ -1,0 +1,34 @@
+[
+  {
+    "input": "anagram(\"listen\", \"silent\")",
+    "output": "True"
+  },
+  {
+    "input": "anagram(\"Triangle\", \"Integral\")",
+    "output": "True"
+  },
+  {
+    "input": "anagram(\"Dormitory\", \"Dirty Room\")",
+    "output": "True"
+  },
+  {
+    "input": "anagram(\"hello\", \"world\")",
+    "output": "False"
+  },
+  {
+    "input": "anagram(\"\", \"\")",
+    "output": "True"
+  },
+  {
+    "input": "anagram(\"abc\", \"abcc\")",
+    "output": "False"
+  },
+  {
+    "input": "anagram(\"aa\", \"a\")",
+    "output": "False"
+  },
+  {
+    "input": "anagram(\"A b\", \"ba\")",
+    "output": "True"
+  }
+]

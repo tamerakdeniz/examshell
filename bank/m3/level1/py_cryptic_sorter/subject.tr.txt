@@ -1,0 +1,36 @@
+# py_cryptic_sorter
+
+## Konu
+
+Bir dize listesini birden çok kritere göre sıralayan bir fonksiyon yazın:
+1. Birincil sıralama: Dize uzunluğuna göre (en kısa önce)
+2. İkincil sıralama: ASCII sırası, ancak harfler büyük/küçük harf duyarsız karşılaştırılır (aynı uzunluktaki dizeler için)
+3. Üçüncül sıralama: Sesli harf sayısına göre (artan sırada, aynı uzunlukta ve sözcüksel olarak eşitse)
+4. Eşit dizeler girdi listesindeki sırayla kalmalıdır.
+
+**Yasak fonksiyonlar: sorted(), list.sort()**
+
+Beklenen dosyalar: `py_cryptic_sorter.py`
+
+```python
+def cryptic_sorter(strings: list[str]) -> list[str]:
+```
+
+The function should return the sorted list.
+
+Your function must handle:
+  - Empty strings and empty lists
+  - Mixed case strings (treat as lowercase for sorting)
+  - Special characters (ignore for vowel counting)
+
+## Examples
+
+```python
+cryptic_sorter(["apple","cat","banana","dog","elephant"])  # ["cat","dog","apple","banana","elephant"]
+cryptic_sorter(["aaa","bbb","AAA","BBB"])  # ["aaa", "AAA", "bbb", "BBB"]
+cryptic_sorter(["hello","world","hi","test"])  # ["hi","test","hello","world"]
+cryptic_sorter([])  # []
+cryptic_sorter([""])  # [""]
+```
+
+Source: https://rank03.42exam.net/ (2026-12-03).

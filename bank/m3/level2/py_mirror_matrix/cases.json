@@ -1,0 +1,30 @@
+[
+  {
+    "input": "mirror_matrix([[1,2,3],[4,5,6]])",
+    "output": "[[3,2,1],[6,5,4]]"
+  },
+  {
+    "input": "mirror_matrix([[1,2],[3,4],[5,6]])",
+    "output": "[[2,1],[4,3],[6,5]]"
+  },
+  {
+    "input": "mirror_matrix([[7]])",
+    "output": "[[7]]"
+  },
+  {
+    "input": "mirror_matrix([[1,2,3,4]])",
+    "output": "[[4,3,2,1]]"
+  },
+  {
+    "input": "mirror_matrix([[-1,-2],[-3,-4]])",
+    "output": "[[-2,-1],[-4,-3]]"
+  },
+  {
+    "input": "mirror_matrix([])",
+    "output": "[]"
+  },
+  {
+    "input": "mirror_matrix([[], [1, 2], [3]])",
+    "output": "[[], [2, 1], [3]]"
+  }
+]

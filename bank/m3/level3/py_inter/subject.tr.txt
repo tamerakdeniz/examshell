@@ -1,0 +1,23 @@
+# py_inter
+
+## Konu
+
+Her iki dizede de bulunan karakterleri tekrarsız olarak içeren bir dize döndüren bir fonksiyon yazın. Karakterler ilk dizede görünme sıralarına göre eklenir.
+
+Beklenen dosyalar: `py_inter.py`
+
+```python
+def inter(s1: str, s2: str) -> str:
+```
+
+## Examples
+
+```python
+inter("hello", "world")  # "lo"
+inter("banana", "band")  # "ban"
+inter("abcabc", "bc")  # "bc"
+inter("abc", "xyz")  # ""
+inter("", "abc")  # ""
+```
+
+Source: https://rank03.42exam.net/ (2026-12-03).

@@ -5,7 +5,7 @@ const path = require('node:path');
 exports.activate = async function (context) {
     const root = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
     if (!root) return;
-    const output = vscode.window.createOutputChannel('M2 · Grade');
+    const output = vscode.window.createOutputChannel('42-Examshell · Grade');
     const items = [];
     const documents = new Map();
     let current, revision, resultRevision, pending = false;
@@ -32,7 +32,7 @@ exports.activate = async function (context) {
         if (!current || current.action === 'closed') return;
         const submission = vscode.Uri.file(file(current.ticket));
         const variant = variantOf(alternative);
-        const answer = () => reference(labelOf(variant) + '.c', current[variant] || '');
+        const answer = () => reference(labelOf(variant) + path.extname(current.ticket), current[variant] || '');
         if (action === 'diff') {
             await vscode.commands.executeCommand('vscode.diff', submission, answer(),
                 tr('Submission ↔ ', 'Teslim ↔ ') + labelOf(variant), {viewColumn: vscode.ViewColumn.One});
@@ -136,7 +136,7 @@ exports.activate = async function (context) {
     }
     let queue = Promise.resolve();
     const update = () => {
-        queue = queue.then(refresh).catch(e => vscode.window.showErrorMessage('M2: ' + e.message));
+        queue = queue.then(refresh).catch(e => vscode.window.showErrorMessage('42-Examshell: ' + e.message));
     };
     const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(root, '.m2-{view,result}.json'));
     context.subscriptions.push(watcher, watcher.onDidChange(update), watcher.onDidCreate(update));

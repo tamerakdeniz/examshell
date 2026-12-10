@@ -1,0 +1,42 @@
+[
+  {
+    "input": "string_permutation_checker(\"abc\", \"bca\")",
+    "output": "True"
+  },
+  {
+    "input": "string_permutation_checker(\"abc\", \"def\")",
+    "output": "False"
+  },
+  {
+    "input": "string_permutation_checker(\"listen\", \"silent\")",
+    "output": "True"
+  },
+  {
+    "input": "string_permutation_checker(\"hello\", \"bello\")",
+    "output": "False"
+  },
+  {
+    "input": "string_permutation_checker(\"\", \"\")",
+    "output": "True"
+  },
+  {
+    "input": "string_permutation_checker(\"a\", \"\")",
+    "output": "False"
+  },
+  {
+    "input": "string_permutation_checker(\"Abc\", \"abc\")",
+    "output": "False"
+  },
+  {
+    "input": "string_permutation_checker(\"a gentleman\",\"elegant man\")",
+    "output": "True"
+  },
+  {
+    "input": "string_permutation_checker(\"a! \", \" !a\")",
+    "output": "True"
+  },
+  {
+    "input": "string_permutation_checker(\"a \", \"a\")",
+    "output": "False"
+  }
+]

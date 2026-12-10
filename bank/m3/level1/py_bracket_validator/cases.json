@@ -1,0 +1,42 @@
+[
+  {
+    "input": "bracket_validator(\"()\")",
+    "output": "True"
+  },
+  {
+    "input": "bracket_validator(\"()[]{}\")",
+    "output": "True"
+  },
+  {
+    "input": "bracket_validator(\"(]\")",
+    "output": "False"
+  },
+  {
+    "input": "bracket_validator(\"([)]\")",
+    "output": "False"
+  },
+  {
+    "input": "bracket_validator(\"{[]}\")",
+    "output": "True"
+  },
+  {
+    "input": "bracket_validator(\"hello(world)\")",
+    "output": "True"
+  },
+  {
+    "input": "bracket_validator(\"((())\")",
+    "output": "False"
+  },
+  {
+    "input": "bracket_validator(\"\")",
+    "output": "True"
+  },
+  {
+    "input": "bracket_validator(\"]\")",
+    "output": "False"
+  },
+  {
+    "input": "bracket_validator(\"([{}]) text\")",
+    "output": "True"
+  }
+]

@@ -1,6 +1,6 @@
-# Contributing to ExamShell
+# Contributing to 42-Examshell
 
-ExamShell consists of an exam and practice application built with the Python standard library and a VS Code extension written in JavaScript. M2 is currently supported, with additional milestones planned.
+ExamShell consists of an exam and practice application built with the Python standard library and a VS Code extension written in JavaScript. M2 (C) and M3 (Python) are supported.
 
 ## Development environment
 
@@ -19,7 +19,8 @@ Omit `--terminal` to test the editor workflow. You can skip the API key prompt w
 | Path | Purpose |
 |---|---|
 | `examshell.py` | Milestone selection, sessions, practice and commands |
-| `m2/grader.py` | C compilation, execution and result comparison |
+| `m2/grader.py` | Question registry, C grading and Python dispatch |
+| `m2/python_grader.py` | Python function execution and return-value checks |
 | `m2/answers.py` | `/addanswer`: validation, local copy, push or pull request |
 | `m2/cases.py` | Program test cases and function drivers |
 | `m2/editor.py` | File-based communication between Python and VS Code |
@@ -28,6 +29,7 @@ Omit `--terminal` to test the editor workflow. You can skip the API key prompt w
 | `m2/updater.py` | Startup update checks and fast-forward installation |
 | `vscode/` | VS Code extension and commands |
 | `bank/level*/` | Subjects, language resources, solutions and headers |
+| `bank/m3/level*/` | Python subjects, short solutions and test cases |
 | `tests/` | Python regression tests |
 
 ## Reporting bugs
@@ -48,6 +50,8 @@ For editor changes, check that the submission on the left matches the subject on
 Place each question in the appropriate `bank/levelN/question_name/` directory. Use `README.md` for the English subject, `main.c` for the short solution and `question_name.c` for the alternative solution. Put required headers in the same directory. If the submission filename differs from the directory name, update the mapping in `m2/grader.py`.
 
 For program questions, add argument and expected-output pairs. For function questions, add a C driver and expected results. Test both solutions. Update displayed question counts and documentation when the bank changes. Derive expected outputs from the subject.
+
+For M3, use `bank/m3/levelN/py_question/`, `main.py` and `cases.json`. Include the expected public function signature and both subject languages. Add edge cases independently of the solution. The internal `m2` package and VS Code protocol identifiers remain stable for compatibility.
 
 When adding a milestone, define its question bank, grader and persistence layout. Preserve compatibility with existing M2 progress files.
 

@@ -1,0 +1,34 @@
+[
+  {
+    "input": "whisper_cipher(\"hello\", 3)",
+    "output": "\"khoor\""
+  },
+  {
+    "input": "whisper_cipher(\"Hello World!\", 1)",
+    "output": "\"Ifmmp Xpsme!\""
+  },
+  {
+    "input": "whisper_cipher(\"xyz\", 3)",
+    "output": "\"abc\""
+  },
+  {
+    "input": "whisper_cipher(\"ABC123def\", 5)",
+    "output": "\"FGH123ijk\""
+  },
+  {
+    "input": "whisper_cipher(\"\", 10)",
+    "output": "\"\""
+  },
+  {
+    "input": "whisper_cipher(\"abc\", -3)",
+    "output": "\"xyz\""
+  },
+  {
+    "input": "whisper_cipher(\"Az-09\", 52)",
+    "output": "\"Az-09\""
+  },
+  {
+    "input": "whisper_cipher(\"AaZz\", -1)",
+    "output": "\"ZzYy\""
+  }
+]

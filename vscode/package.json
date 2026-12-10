@@ -1,12 +1,12 @@
 {
-  "name": "m2-examshell", "displayName": "M2 ExamShell", "publisher": "m2-practice",
+  "name": "42-examshell", "displayName": "42-Examshell", "publisher": "m2-practice",
   "version": "1.0.0", "engines": {"vscode": "^1.75.0"},
   "activationEvents": ["workspaceContains:.m2-view.json"], "main": "./extension.js",
   "contributes": {"commands": [
-    {"command":"m2.subject","title":"M2: Subject and Submission"},
-    {"command":"m2.grade","title":"M2: Save and Grade"},
-    {"command":"m2.check","title":"M2: Save and Check"},
-    {"command":"m2.answer","title":"M2: View Solution"},
-    {"command":"m2.diff","title":"M2: Compare Code"}
+    {"command":"m2.subject","title":"42-Examshell: Subject and Submission"},
+    {"command":"m2.grade","title":"42-Examshell: Save and Grade"},
+    {"command":"m2.check","title":"42-Examshell: Save and Check"},
+    {"command":"m2.answer","title":"42-Examshell: View Solution"},
+    {"command":"m2.diff","title":"42-Examshell: Compare Code"}
   ]}
 }

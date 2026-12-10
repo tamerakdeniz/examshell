@@ -1,0 +1,26 @@
+# py_string_sculptor
+
+## Konu
+
+Yalnızca alfabetik karakterlerin büyük/küçük harf durumunu değiştirerek bir dizeyi dönüştüren bir fonksiyon yazın.
+Alfabetik olmayan karakterler değişmeden kalır ve değişim indeksinde sayılmaz.
+İlk alfabetik karakter küçük, ikincisi büyük olmalıdır, vb.
+
+Beklenen dosyalar: `py_string_sculptor.py`
+
+```python
+def string_sculptor(text: str) -> str:
+```
+
+## Examples
+
+```python
+string_sculptor("hello")  # "hElLo"
+string_sculptor("Hello World")  # "hElLo WoRlD"
+string_sculptor("   hello   ")  # "   hElLo   "
+string_sculptor("abc123def")  # "aBc123DeF"
+string_sculptor("Python3.9!")  # "pYtHoN3.9!"
+string_sculptor("")  # ""
+```
+
+Source: https://rank03.42exam.net/ (2026-12-03).

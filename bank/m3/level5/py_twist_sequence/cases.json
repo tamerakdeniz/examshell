@@ -1,0 +1,30 @@
+[
+  {
+    "input": "twist_sequence([1,2,3,4,5], 2)",
+    "output": "[4,5,1,2,3]"
+  },
+  {
+    "input": "twist_sequence([1,2,3], 1)",
+    "output": "[3,1,2]"
+  },
+  {
+    "input": "twist_sequence([1,2,3,4], 0)",
+    "output": "[1,2,3,4]"
+  },
+  {
+    "input": "twist_sequence([1,2,3], 5)",
+    "output": "[2,3,1]"
+  },
+  {
+    "input": "twist_sequence([], 3)",
+    "output": "[]"
+  },
+  {
+    "input": "twist_sequence([1,2,3], 6)",
+    "output": "[1,2,3]"
+  },
+  {
+    "input": "twist_sequence([1,2,3], -1)",
+    "output": "[2,3,1]"
+  }
+]

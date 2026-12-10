@@ -1,0 +1,26 @@
+[
+  {
+    "input": "inter(\"hello\", \"world\")",
+    "output": "\"lo\""
+  },
+  {
+    "input": "inter(\"banana\", \"band\")",
+    "output": "\"ban\""
+  },
+  {
+    "input": "inter(\"abcabc\", \"bc\")",
+    "output": "\"bc\""
+  },
+  {
+    "input": "inter(\"abc\", \"xyz\")",
+    "output": "\"\""
+  },
+  {
+    "input": "inter(\"\", \"abc\")",
+    "output": "\"\""
+  },
+  {
+    "input": "inter(\"baba!\", \"!ab\")",
+    "output": "\"ba!\""
+  }
+]

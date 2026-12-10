@@ -1,0 +1,42 @@
+[
+  {
+    "input": "pattern_tracker(\"123\")",
+    "output": "2"
+  },
+  {
+    "input": "pattern_tracker(\"12a34\")",
+    "output": "2"
+  },
+  {
+    "input": "pattern_tracker(\"987654321\")",
+    "output": "0"
+  },
+  {
+    "input": "pattern_tracker(\"01234567\")",
+    "output": "7"
+  },
+  {
+    "input": "pattern_tracker(\"abc\")",
+    "output": "0"
+  },
+  {
+    "input": "pattern_tracker(\"1a2b3c4\")",
+    "output": "0"
+  },
+  {
+    "input": "pattern_tracker(\"112233\")",
+    "output": "2"
+  },
+  {
+    "input": "pattern_tracker(\"90\")",
+    "output": "0"
+  },
+  {
+    "input": "pattern_tracker(\"\")",
+    "output": "0"
+  },
+  {
+    "input": "pattern_tracker(\"78901\")",
+    "output": "3"
+  }
+]

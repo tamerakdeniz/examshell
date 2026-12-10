@@ -24,7 +24,7 @@ def local_path(home, name):
 
 def new_solution(home, name):
     """The user's own saved answer first, otherwise one merged into the bank."""
-    for path in (local_path(home, name), QUESTIONS[name] / NEW):
+    for path in (local_path(home, name), QUESTIONS[name] / ('new.py' if name.startswith('py_') else NEW)):
         if path.is_file():
             return path
     return None
@@ -86,7 +86,7 @@ def contribute(name, source, root=ROOT, gh=None):
     url = run([*git, 'remote', 'get-url', 'origin'])
     repo = slug(url)
     run([*git, 'fetch', '--quiet', 'origin', 'refs/heads/main'])
-    relative = (QUESTIONS[name] / NEW).relative_to(ROOT)
+    relative = (QUESTIONS[name] / ('new.py' if name.startswith('py_') else NEW)).relative_to(ROOT)
     branch = f'answer/{name}-{time.strftime("%Y%m%d%H%M%S")}'
     message = f'feat(bank): add new solution for {name}'
     with tempfile.TemporaryDirectory() as tmp:

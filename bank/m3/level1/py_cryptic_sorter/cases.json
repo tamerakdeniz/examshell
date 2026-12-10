@@ -1,0 +1,26 @@
+[
+  {
+    "input": "cryptic_sorter([\"apple\",\"cat\",\"banana\",\"dog\",\"elephant\"])",
+    "output": "[\"cat\",\"dog\",\"apple\",\"banana\",\"elephant\"]"
+  },
+  {
+    "input": "cryptic_sorter([\"aaa\",\"bbb\",\"AAA\",\"BBB\"])",
+    "output": "[\"aaa\", \"AAA\", \"bbb\", \"BBB\"]"
+  },
+  {
+    "input": "cryptic_sorter([\"hello\",\"world\",\"hi\",\"test\"])",
+    "output": "[\"hi\",\"test\",\"hello\",\"world\"]"
+  },
+  {
+    "input": "cryptic_sorter([])",
+    "output": "[]"
+  },
+  {
+    "input": "cryptic_sorter([\"\"])",
+    "output": "[\"\"]"
+  },
+  {
+    "input": "cryptic_sorter([\"b\", \"A\", \"a\", \"\", \"!\", \"aa\"])",
+    "output": "[\"\", \"!\", \"A\", \"a\", \"b\", \"aa\"]"
+  }
+]

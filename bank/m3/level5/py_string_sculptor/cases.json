@@ -1,0 +1,30 @@
+[
+  {
+    "input": "string_sculptor(\"hello\")",
+    "output": "\"hElLo\""
+  },
+  {
+    "input": "string_sculptor(\"Hello World\")",
+    "output": "\"hElLo WoRlD\""
+  },
+  {
+    "input": "string_sculptor(\"   hello   \")",
+    "output": "\"   hElLo   \""
+  },
+  {
+    "input": "string_sculptor(\"abc123def\")",
+    "output": "\"aBc123DeF\""
+  },
+  {
+    "input": "string_sculptor(\"Python3.9!\")",
+    "output": "\"pYtHoN3.9!\""
+  },
+  {
+    "input": "string_sculptor(\"\")",
+    "output": "\"\""
+  },
+  {
+    "input": "string_sculptor(\"!a?b c-d\")",
+    "output": "\"!a?B c-D\""
+  }
+]

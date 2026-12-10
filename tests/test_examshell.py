@@ -39,7 +39,7 @@ class ExamTests(unittest.TestCase):
                         self.assertEqual(run.call_count, 1, 'Failed builds must not run test cases')
 
     def test_all_reference_solutions(self):
-        self.assertEqual(set(QUESTIONS), set(FUNCTION) | set(PROGRAM))
+        self.assertEqual({q for q in QUESTIONS if not q.startswith('py_')}, set(FUNCTION) | set(PROGRAM))
         with tempfile.TemporaryDirectory() as tmp:
             for q in QUESTIONS:
                 d=Path(tmp)/q

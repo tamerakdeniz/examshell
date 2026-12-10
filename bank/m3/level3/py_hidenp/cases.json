@@ -1,0 +1,38 @@
+[
+  {
+    "input": "hidenp(\"abc\", \"a1b2c3\")",
+    "output": "True"
+  },
+  {
+    "input": "hidenp(\"ace\", \"abcde\")",
+    "output": "True"
+  },
+  {
+    "input": "hidenp(\"aec\", \"abcde\")",
+    "output": "False"
+  },
+  {
+    "input": "hidenp(\"\", \"abc\")",
+    "output": "True"
+  },
+  {
+    "input": "hidenp(\"abc\", \"ab\")",
+    "output": "False"
+  },
+  {
+    "input": "hidenp(\"aaaa\", \"aaa\")",
+    "output": "False"
+  },
+  {
+    "input": "hidenp(\"sing\",\"subsequence testing\")",
+    "output": "True"
+  },
+  {
+    "input": "hidenp(\"a\", \"A\")",
+    "output": "False"
+  },
+  {
+    "input": "hidenp(\"\", \"\")",
+    "output": "True"
+  }
+]

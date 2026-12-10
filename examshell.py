@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""42 Milestone 2 — local exams and practice with VS Code."""
+"""42-Examshell — Milestone 2 and 3: local exams and practice with VS Code."""
 from m2.i18n import t, language, set_language, subject_path
 import argparse
 import difflib
@@ -17,7 +17,7 @@ from m2.ai import MODELS, ask
 from m2.grader import QUESTIONS, grade, initialize, filename
 from m2 import answers
 
-LEVELS = {i: [q for q,p in QUESTIONS.items() if p.parent.name == f'level{i}'] for i in range(1,5)}
+LEVELS = {i: [q for q,p in QUESTIONS.items() if p.parent.name == f'level{i}' and not q.startswith('py_')] for i in range(1,5)}
 HELP = """
   /exam                         Sınav: her levelden bir rastgele soru
   /practice [soru...]           Level/soru seç; örn. /practice ft_itoa veya /practice 5,12
@@ -74,8 +74,15 @@ def choose(session, solved, previous=None):
 
 
 def solution(name, long=False):
-    d = QUESTIONS[name]
-    return d/(name+'.c') if long else next(p for p in (d/'main.py',d/'main.c') if p.exists())
+    directory = QUESTIONS[name]
+    if long:
+        long_solution = directory / filename(name)
+        if long_solution.is_file():
+            return long_solution
+    for candidate in (directory / 'main.py', directory / 'main.c'):
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(f'No reference solution for {name}')
 
 
 def configure_language(config, path, value=None):
@@ -112,7 +119,7 @@ def parse_questions(raw):
     for x in raw.replace(',',' ').split():
         if x.isdigit() and 1 <= int(x) <= len(names):
             picked.append(names[int(x)-1])
-        elif x.lower() in QUESTIONS:
+        elif x.lower() in names:
             picked.append(x.lower())
         else:
             return None
@@ -156,7 +163,7 @@ def practice(solved=(), arg=''):
         if not levels or any(l not in LEVELS for l in levels):
             raise ValueError
     except ValueError:
-        print(t('1 ile 4 arasında level gir.'))
+        print(t('1 ile {0} arasında level gir.', max(LEVELS)))
         return None
     mode = 'ordered'
     if len(levels)>1:
@@ -179,16 +186,23 @@ def configure_key(config, path):
     save(path, config)
 
 
-def shell(home, editor=None):
+def shell(home, editor=None, milestone=2):
+    global LEVELS
+    LEVELS = {i: [q for q, p in QUESTIONS.items()
+                  if p.parent.name == f'level{i}' and q.startswith('py_') == (milestone == 3)]
+              for i in range(1, 7 if milestone == 3 else 5)}
     cfgpath, statepath = home/'config.json',home/'progress.json'
     cfg=load_language(home)
+    if milestone == 3:
+        home = home / 'm3'
+        statepath = home / 'progress.json'
     state=read(statepath,{'solved':[], 'session':None})
     previous = state.setdefault('previous', {})
     def remember(q):
         previous[QUESTIONS[q].parent.name.removeprefix('level')] = q
     if state['session']:
         remember(state['session']['question'])
-    print(t('42 / M2 ExamShell    •    4 level · 53 soru\n/exam: sınav   /practice: pratik   /help: komutlar'))
+    print(t('42-Examshell / M{0} · {1} level · {2} soru\n/exam: sınav   /practice: pratik   /help: komutlar', milestone, len(LEVELS), sum(map(len, LEVELS.values()))))
     if not cfg.get('onboarded'):
         configure_key(cfg,cfgpath)
 
@@ -225,7 +239,7 @@ def shell(home, editor=None):
         show(state['session'])
     while True:
         s=state['session']
-        raw=(editor.command if editor else input)(f"{s['question'] if s else 'm2'} > ").strip()
+        raw=(editor.command if editor else input)(f"{s['question'] if s else '42-examshell'} > ").strip()
         if not raw: continue
         cmd, _, arg=raw.partition(' ')
         cmd=cmd.lstrip('/').lower()
@@ -255,7 +269,7 @@ def shell(home, editor=None):
             else: print(t('Geçersiz seçim.'))
         elif cmd in ('exam','practice'):
             if s: print(t('Açık oturum var. Yeni oturum için önce /end yaz.'));continue
-            setup=dict(mode='exam',levels=[1,2,3,4],repeat=True) if cmd=='exam' else practice(state['solved'],arg)
+            setup=dict(mode='exam',levels=list(LEVELS),repeat=True) if cmd=='exam' else practice(state['solved'],arg)
             if setup:
                 s=dict(setup,id=uuid.uuid4().hex,index=0,passed=0)
                 state['session']=s;advance(s)
@@ -319,20 +333,20 @@ def shell(home, editor=None):
                 key=cfg.get('key') or os.environ.get('GEMINI_API_KEY')
                 if not key: print(t('Önce /api-key ile anahtar ekle.'));continue
                 if not arg.strip(): print(t('Örnek: /ai Bu girdi için neden hata alıyorum?'));continue
-                code='\n'.join(f'{f.name}:\n{f.read_text(errors="replace")}' for f in sorted(d.glob('*')) if f.suffix in ('.h','.c'))
-                prompt=f"Act as a C tutor. Respond in {'Turkish' if language()=='tr' else 'English'}.\nSubject:\n{(subject_path(QUESTIONS[q])).read_text()}\nKod:\n{code}\nSon test:\n{s['last']}\nSoru: {arg}"
+                code='\n'.join(f'{f.name}:\n{f.read_text(errors="replace")}' for f in sorted(d.glob('*')) if f.suffix in ('.h','.c','.py'))
+                prompt=f"Act as a {'Python' if milestone == 3 else 'C'} tutor. Respond in {'Turkish' if language()=='tr' else 'English'}.\nSubject:\n{(subject_path(QUESTIONS[q])).read_text()}\nKod:\n{code}\nSon test:\n{s['last']}\nSoru: {arg}"
                 print(ask(key,cfg.get('model',MODELS[0]),prompt))
             else: print(t('Bilinmeyen komut. /help'))
 
 
 def select_milestone(home):
-    print(t('42 ExamShell · Milestone seçimi\n1) M2 — Milestone 2'))
+    print(t('42-Examshell · Milestone seçimi\n1) M2 — Milestone 2\n2) M3 — Milestone 3'))
     while True:
         choice = input(t('Seçim [1] (çıkmak için exit): ')).strip().lower()
         if choice.lstrip('/').split(' ')[0] == 'lang':
             config = read(home / 'config.json', {})
             configure_language(config, home / 'config.json', choice.partition(' ')[2].strip() or None)
-            print(t("42 ExamShell · Milestone seçimi\n1) M2 — Milestone 2"))
+            print(t("42-Examshell · Milestone seçimi\n1) M2 — Milestone 2\n2) M3 — Milestone 3"))
             continue
         if choice in ("help", "/help"):
             print(t(HELP))
@@ -340,16 +354,25 @@ def select_milestone(home):
         if choice in ("update", "/update"):
             update()
             continue
-        if choice in ("", "1", "2", "m2"):
+        if choice in ("", "1", "m2"):
             return shell
+        if choice in ("2", "3", "m3"):
+            return lambda home, editor=None: shell(home, editor, milestone=3)
         if choice in ("exit", "/exit", "quit", "/quit"):
             return None
-        print(t('M2 için 1 veya M2 yaz.'))
+        print(t('M2 için 1, M3 için 2 yaz.'))
+
+
+def default_home():
+    # Keep existing profiles usable without moving user data.
+    legacy = Path.home() / '.m2-examshell'
+    current = Path.home() / '.42-examshell'
+    return legacy if legacy.exists() and not current.exists() else current
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--home',type=Path,default=Path.home()/'.m2-examshell',help=t('ayar, ilerleme ve teslim dizini'))
+    parser.add_argument('--home',type=Path,default=default_home(),help=t('ayar, ilerleme ve teslim dizini'))
     parser.add_argument('--terminal', action='store_true', help=t('VS Code açmadan çalış'))
     args=parser.parse_args()
     editor = None if args.terminal else Editor(save)

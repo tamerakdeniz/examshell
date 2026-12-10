@@ -1,0 +1,30 @@
+# py_bracket_validator
+
+## Konu
+
+Bir dizedeki parantezlerin geçerli olup olmadığını kontrol eden bir fonksiyon yazın.
+
+Her açılış parantezinin doğru sırada eşleşen bir kapanış parantezi varsa dize geçerlidir.
+
+İzin verilen parantezler: (), [], {}
+
+Beklenen dosyalar: `py_bracket_validator.py`
+
+```python
+def bracket_validator(s: str) -> bool:
+```
+
+## Examples
+
+```python
+bracket_validator("()")  # True
+bracket_validator("()[]{}")  # True
+bracket_validator("(]")  # False
+bracket_validator("([)]")  # False
+bracket_validator("{[]}")  # True
+bracket_validator("hello(world)")  # True
+bracket_validator("((())")  # False
+bracket_validator("")  # True
+```
+
+Source: https://rank03.42exam.net/ (2026-12-03).

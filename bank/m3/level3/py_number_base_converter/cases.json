@@ -1,0 +1,46 @@
+[
+  {
+    "input": "number_base_converter(\"1010\", 2, 10)",
+    "output": "\"10\""
+  },
+  {
+    "input": "number_base_converter(\"FF\", 16, 10)",
+    "output": "\"255\""
+  },
+  {
+    "input": "number_base_converter(\"255\", 10, 16)",
+    "output": "\"FF\""
+  },
+  {
+    "input": "number_base_converter(\"123\", 10, 2)",
+    "output": "\"1111011\""
+  },
+  {
+    "input": "number_base_converter(\"Z\", 36, 10)",
+    "output": "\"35\""
+  },
+  {
+    "input": "number_base_converter(\"35\", 10, 36)",
+    "output": "\"Z\""
+  },
+  {
+    "input": "number_base_converter(\"123\", 1, 10)",
+    "output": "\"ERROR\""
+  },
+  {
+    "input": "number_base_converter(\"G\", 16, 10)",
+    "output": "\"ERROR\""
+  },
+  {
+    "input": "number_base_converter(\"0\", 2, 36)",
+    "output": "\"0\""
+  },
+  {
+    "input": "number_base_converter(\"\", 10, 2)",
+    "output": "\"ERROR\""
+  },
+  {
+    "input": "number_base_converter(\"10\", 10, 37)",
+    "output": "\"ERROR\""
+  }
+]

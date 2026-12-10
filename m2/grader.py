@@ -12,11 +12,12 @@ from .cases import DRIVERS, FUNCTION, PROGRAM
 
 BANK = Path(__file__).resolve().parent.parent / 'bank'
 QUESTIONS = {p.parent.name: p.parent for p in sorted(BANK.glob('level*/*/README.md'))}
+QUESTIONS.update({p.parent.name: p.parent for p in sorted(BANK.glob('m3/level*/*/README.md'))})
 FILES = {'hiddenp': 'hidenp.c', 'sort_in_tab': 'sort_int_tab.c'}
 
 
 def filename(name):
-    return FILES.get(name, name + '.c')
+    return FILES.get(name, name + ('.py' if name.startswith('py_') else '.c'))
 
 
 def initialize(name, directory):
@@ -35,6 +36,9 @@ def run_limits():
 
 
 def grade(name, directory):
+    if name.startswith('py_'):
+        from .python_grader import grade_python
+        return grade_python(name, directory, QUESTIONS[name])
     sources = (sorted(directory.glob('*.c')) if name in ('do_op','flood_fill')
                else [directory / filename(name)])
     if not sources or not all(p.is_file() for p in sources):

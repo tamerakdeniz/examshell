@@ -1,0 +1,25 @@
+# py_hidenp
+
+## Konu
+
+'small' dizesinin 'big' dizesinin bir alt dizisi (subsequence) olup olmadığını kontrol eden bir fonksiyon yazın. Alt dizi, 'small' dizesindeki tüm karakterlerin 'big' dizesinde aynı sırada, ancak ardışık olması gerekmeksizin bulunması anlamına gelir. Fonksiyon büyük/küçük harfe duyarlıdır.
+
+Beklenen dosyalar: `py_hidenp.py`
+
+```python
+def hidenp(small: str, big: str) -> bool:
+```
+
+## Examples
+
+```python
+hidenp("abc", "a1b2c3")  # True
+hidenp("ace", "abcde")  # True
+hidenp("aec", "abcde")  # False
+hidenp("", "abc")  # True
+hidenp("abc", "ab")  # False
+hidenp("aaaa", "aaa")  # False
+hidenp("sing","subsequence testing")  # True
+```
+
+Source: https://rank03.42exam.net/ (2026-12-03).
